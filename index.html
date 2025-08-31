@@ -1,0 +1,20 @@
+<!-- index.html -->
+<html>
+  <body>
+    <form method="GET">
+      输入你的名字: <input name="name">
+      <input type="submit">
+    </form>
+    <p>你好, 
+      <!-- 显示输入内容（危险示例，仅本地） -->
+      <span id="greet"></span>
+    </p>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("name");
+      if (name) {
+        document.getElementById("greet").innerHTML = name; // XSS 演示
+      }
+    </script>
+  </body>
+</html>
